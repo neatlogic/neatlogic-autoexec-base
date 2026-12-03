@@ -14,6 +14,7 @@ package neatlogic.framework.autoexec.crossover;
 
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import javax.servlet.http.HttpServletResponse;
 import java.util.List;
 import java.util.Map;
 import neatlogic.framework.autoexec.dto.execrtool.ExecrtoolRequest;
@@ -35,8 +36,14 @@ public interface IAutoexecScriptExecrtoolCrossoverService extends ICrossoverServ
     /** 根据当前用户及已验证的来源范围读取幂等请求。 */
     Long findInvocation(String source, Long sourceId, Long scopeId, String requestId);
 
-    /** 从已授权的业务对象中查询调用或其某条目标审计。 */
+    /** 从已授权的业务对象中查询调用或目标审计。查询目标时可只指定审计 ID，仍校验来源。 */
     JSONObject readInvocation(String source, Long sourceId, Long invokeId, Long auditId);
+
+    /** 在已鉴权的业务来源内按游标读取目标日志，只有告警分析可省略调用编号。 */
+    JSONObject tailInvocationLog(String source, Long sourceId, Long invokeId, Long auditId, String direction, long logPos) throws Exception;
+
+    /** 下载已鉴权业务来源中指定执行目标的日志快照。 */
+    void downloadInvocationLog(String source, Long sourceId, Long invokeId, Long auditId, HttpServletResponse response) throws Exception;
 
     /** 在来源范围内分页返回目标审计及未完成调用状态。 */
     JSONObject searchInvocations(String source, Long sourceId, String operationType, Long operationId, JSONObject filters);
