@@ -13,6 +13,9 @@
 package neatlogic.framework.autoexec.crossover;
 
 import neatlogic.framework.autoexec.dto.job.AutoexecJobVo;
+import neatlogic.framework.autoexec.dto.node.AutoexecNodeVo;
+
+import java.util.List;
 import neatlogic.framework.crossover.ICrossoverService;
 
 /**
@@ -42,6 +45,12 @@ public interface IAutoexecJobActionCrossoverService extends ICrossoverService {
     /** 在调用方事务内校验版本并创建手动作业，返回已持久化的作业编号。 */
     Long createReadyCombopJob(AutoexecJobVo job);
 
+    /** 使用业务模块已按应用授权的指定目标创建作业。 */
+    Long createReadyCombopJob(AutoexecJobVo job, List<AutoexecNodeVo> applicationTargets);
+
     /** 行锁下复核就绪作业的执行人、版本与目标后启动，重复启动返回已有状态。 */
     AutoexecJobVo startReadyTagentCombopJob(Long jobId);
+
+    /** 仅在作业快照与业务模块刚复核的应用目标一致时启动。 */
+    AutoexecJobVo startReadyTagentCombopJob(Long jobId, List<AutoexecNodeVo> applicationTargets);
 }

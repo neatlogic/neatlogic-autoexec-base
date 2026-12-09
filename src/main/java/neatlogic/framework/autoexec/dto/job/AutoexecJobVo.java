@@ -154,6 +154,8 @@ public class AutoexecJobVo extends BaseEditorVo implements Serializable {
     private List<Long> phaseNodeIdList;
     @JSONField(serialize = false)
     private List<Long> phaseResourceIdList;
+    @JSONField(serialize = false, deserialize = false)
+    private transient Set<Long> applicationAuthorizedTargetIds;
     @JSONField(serialize = false)
     private Long currentPhaseId;
     @JSONField(serialize = false)
@@ -695,6 +697,18 @@ public class AutoexecJobVo extends BaseEditorVo implements Serializable {
 
     public void setExecuteJobNodeVoList(List<AutoexecJobPhaseNodeVo> executeJobNodeVoList) {
         this.executeJobNodeVoList = executeJobNodeVoList;
+    }
+
+    /** 获取本次内部创建调用已经通过应用授权的目标编号。 */
+    @JSONField(serialize = false, deserialize = false)
+    public Set<Long> getApplicationAuthorizedTargetIds() {
+        return applicationAuthorizedTargetIds;
+    }
+
+    /** 仅由作业创建服务在核对目标后设置，不从请求或作业快照读取。 */
+    @JSONField(serialize = false, deserialize = false)
+    public void setApplicationAuthorizedTargetIds(Set<Long> applicationAuthorizedTargetIds) {
+        this.applicationAuthorizedTargetIds = applicationAuthorizedTargetIds;
     }
 
     public List<Long> getExecuteResourceIdList() {

@@ -44,6 +44,9 @@ public interface IAutoexecJobCrossoverService extends ICrossoverService {
     /** 核验选定资源的执行权限和地址，并回填资源中心记录。 */
     void checkSelectedTargets(Long combopId, JSONObject preCondition, List<AutoexecNodeVo> nodes);
 
+    /** 核对业务模块已完成应用授权的资源，只查询指定编号并保留工具前置条件。 */
+    List<ResourceVo> checkApplicationTargets(Long combopId, JSONObject preCondition, List<AutoexecNodeVo> nodes);
+
     /** 在组合工具可执行范围内，将输入地址解析为唯一资源。 */
     List<AutoexecNodeVo> resolveInputTargets(Long combopId, JSONObject preCondition, String ip);
 
