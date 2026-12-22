@@ -39,9 +39,9 @@ public class AutoexecUtil {
         }
         // Runner 负责生成用户语言的业务提示，诊断字段 Message 仅供排查。
         if (response != null && "ERROR".equals(response.get("Status"))) {
-            Object userMessage = response.get("UserMessage");
-            if (userMessage instanceof String && safeDisplayText((String) userMessage)) {
-                throw new RunnerHttpRequestException((String) userMessage);
+            String userMessage = getRunnerUserMessage(response);
+            if (userMessage != null) {
+                throw new RunnerHttpRequestException(userMessage);
             }
         } else if (status == 200) {
             throw new RunnerHttpRequestException($.t("autoexec.runnerrequest.failed", operation, $.t("autoexec.runnerrequest.invalidresponse")));
@@ -50,9 +50,13 @@ public class AutoexecUtil {
     }
 
     /** 只接受有界的单行纯文本，返回正文和异常栈不作为可展示提示。 */
-    private static boolean safeDisplayText(String message) {
-        return message.length() <= 512 && StringUtils.isNotBlank(message)
-                && message.chars().noneMatch(c -> Character.isISOControl(c) || c == '<' || c == '>' || c == 0x2028 || c == 0x2029);
+    public static String getRunnerUserMessage(JSONObject response) {
+        if (response != null && response.get("UserMessage") instanceof String message
+                && message.length() <= 512 && StringUtils.isNotBlank(message)
+                && message.chars().noneMatch(c -> Character.isISOControl(c) || c == '<' || c == '>' || c == 0x2028 || c == 0x2029)) {
+            return message;
+        }
+        return null;
     }
 
     /** 每次创建请求时读取配置；缺失或非正值使用 Runner 默认等待时长（毫秒）。 */
