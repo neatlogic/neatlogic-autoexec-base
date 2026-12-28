@@ -229,6 +229,8 @@ public interface AutoexecScriptMapper {
 
     int updateScriptVersion(AutoexecScriptVersionVo versionVo);
 
+    int updateScriptVersionIsActive(AutoexecScriptVersionVo versionVo);
+
     int updateScriptVersionParamPassword(@Param("param") AutoexecScriptVersionParamVo param, @Param("password") String password);
 
     int insertScript(AutoexecScriptVo vo);
