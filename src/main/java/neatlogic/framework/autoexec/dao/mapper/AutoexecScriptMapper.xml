@@ -1820,6 +1820,13 @@
         `lcd` = now(3)
         where `id` = #{id}
     </update>
+
+    <update id="updateScriptVersionIsActive" parameterType="neatlogic.framework.autoexec.dto.script.AutoexecScriptVersionVo">
+        update `autoexec_script_version`
+        set `is_active` = #{isActive}
+        where `id` = #{id}
+    </update>
+
     <update id="updateScriptVersionParamPassword">
         update `autoexec_script_version_param`
         set default_value = #{password, typeHandler=CompressHandler}
