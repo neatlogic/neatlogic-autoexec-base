@@ -1,6 +1,7 @@
 package neatlogic.framework.autoexec.dto.execrtool;
 
 import com.alibaba.fastjson.JSONObject;
+import com.alibaba.fastjson.annotation.JSONField;
 import neatlogic.framework.common.constvalue.ApiParamType;
 import neatlogic.framework.restful.annotation.EntityField;
 import neatlogic.framework.exception.type.ParamNotExistsException;
@@ -19,6 +20,8 @@ public record ExecrtoolRequest(
         @EntityField(name = "term.autoexec.operationname", type = ApiParamType.STRING) String operationName,
         @EntityField(name = "term.autoexec.fullcatalogname", type = ApiParamType.STRING) String fullCatalogName,
         @EntityField(name = "execrtoolinvoke.expectedVersion", type = ApiParamType.LONG) Long expectedVersion,
+        @EntityField(name = "autoexec.definition", type = ApiParamType.STRING) String expectedDefinition,
+        @EntityField(name = "autoexec.confirmationid", type = ApiParamType.LONG) Long confirmationId,
         @EntityField(name = "execrtoolinvoke.items", type = ApiParamType.JSONARRAY) List<Item> items) {
 
     /** 所有构造路径都校验批次，并固定执行项的顺序。 */
@@ -58,6 +61,14 @@ public record ExecrtoolRequest(
         public Object argument;
         @EntityField(name = "execrtoolinvoke.includeStdout", type = ApiParamType.BOOLEAN)
         public Boolean includeStdout;
+        // 目标快照只允许服务端设置，受理时必须再次解析核对。
+        @JSONField(serialize = false, deserialize = false)
+        @EntityField(name = "autoexec.confirmationtarget", type = ApiParamType.JSONOBJECT)
+        public JSONObject confirmationTarget;
+        // 自定义工具基本信息可独立于脚本版本修改，受理时单独检查。
+        @JSONField(serialize = false, deserialize = false)
+        @EntityField(name = "autoexec.actiontype", type = ApiParamType.STRING)
+        public String expectedActionType;
 
         /** 仅从 REST 请求提取受支持的目标参数，不允许客户端指定内部执行身份或来源。 */
         public static Item from(JSONObject json) {
@@ -90,8 +101,8 @@ public record ExecrtoolRequest(
         private final String type;
         private final Long id;
         private final List<Item> items = new ArrayList<>();
-        private Long sourceId, scopeId, version;
-        private String requestId, name, catalog;
+        private Long sourceId, scopeId, version, confirmationId;
+        private String requestId, name, catalog, definition;
 
         private Builder(String source, String type, Long id) {
             this.source = source;
@@ -114,6 +125,18 @@ public record ExecrtoolRequest(
             return this;
         }
 
+        /** 仅内部调用能指定已审批的确认记录，外部请求不解析该字段。 */
+        public Builder confirmation(Long value) {
+            confirmationId = value;
+            return this;
+        }
+
+        /** 仅供内部调用固定工具库定义。 */
+        public Builder definition(String value) {
+            definition = value;
+            return this;
+        }
+
         /** 绑定用户确认的脚本版本。 */
         public Builder version(Long version) {
             this.version = version;
@@ -129,7 +152,7 @@ public record ExecrtoolRequest(
 
         /** 空批次不能受理；使用幂等键时必须提供完整业务范围。 */
         public ExecrtoolRequest build() {
-            return new ExecrtoolRequest(source, sourceId, scopeId, requestId, type, id, name, catalog, version, items);
+            return new ExecrtoolRequest(source, sourceId, scopeId, requestId, type, id, name, catalog, version, definition, confirmationId, items);
         }
     }
 }

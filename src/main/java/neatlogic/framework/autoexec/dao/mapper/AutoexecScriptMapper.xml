@@ -7,6 +7,7 @@
                a.`name`,
                a.`exec_mode`          AS execMode,
                a.`type_id`            AS typeId,
+               a.`action_type`        AS toolActionType,
                a.`risk_id`            AS riskId,
                a.`is_lib`             AS isLib,
                c.`name`               AS typeName,
@@ -48,6 +49,7 @@
         `name`,
         `exec_mode` as execMode,
         `type_id` as typeId,
+        `action_type` AS toolActionType,
         `risk_id` as riskId,
         (select `name` from `autoexec_type` where a.`type_id` = `id`) as typeName,
         (select `name` from `autoexec_risk` where a.`risk_id` = `id`) as riskName,
@@ -88,6 +90,7 @@
                `name`,
                `exec_mode` as execMode,
                `type_id`   as typeId,
+               `action_type` AS toolActionType,
                `risk_id`   as riskId,
                `is_lib`    as isLib,
                `fcu`,
@@ -871,6 +874,7 @@
 
     <resultMap id="AutoexecScriptMap" type="neatlogic.framework.autoexec.dto.script.AutoexecScriptVo">
         <id column="id" property="id"/>
+        <result column="toolActionType" property="toolActionType"/>
         <result column="name" property="name"/>
         <result column="execMode" property="execMode"/>
         <result column="isLib" property="isLib"/>
@@ -918,6 +922,7 @@
         a.`name`,
         a.`exec_mode` as execMode,
         a.`is_lib` as isLib,
+        a.`action_type` AS toolActionType,
         a.`description`,
         (select `name` from `autoexec_type` where a.`type_id` = `id`) as typeName,
         (select `name` from `autoexec_risk` where a.`risk_id` = `id`) as riskName,
@@ -1083,6 +1088,7 @@
         a.`execMode`,
         a.`typeId`,
         a.`typeName`,
+        a.`toolActionType`,
         a.`riskId`,
         a.`riskName`,
         a.`riskColor`,
@@ -1099,6 +1105,7 @@
             a.`exec_mode` as execMode,
             a.`type_id` as typeId,
             b.`name` as typeName,
+            a.`action_type` AS toolActionType,
             a.`risk_id` as riskId,
             c.`name` as riskName,
             c.`color` as riskColor,
@@ -1122,6 +1129,7 @@
             a.`exec_mode` as execMode,
             a.`type_id` as typeId,
             b.`name` as typeName,
+            a.`action_type` AS toolActionType,
             a.`risk_id` as riskId,
             c.`name` as riskName,
             c.`color` as riskColor,
@@ -1143,6 +1151,7 @@
 
     <resultMap id="autoexecToolAndScriptMap" type="neatlogic.framework.autoexec.dto.AutoexecOperationVo">
         <id column="id" property="id"/>
+        <result column="toolActionType" property="toolActionType"/>
         <result column="name" property="name"/>
         <result column="type" property="type"/>
         <result column="execMode" property="execMode"/>
@@ -1173,6 +1182,7 @@
 
     <resultMap id="autoexecOperationMap" type="neatlogic.framework.autoexec.dto.AutoexecOperationVo">
         <id column="id" property="id"/>
+        <result column="toolActionType" property="toolActionType"/>
         <result column="name" property="name"/>
         <result column="type" property="type"/>
         <result column="execMode" property="execMode"/>
@@ -1232,6 +1242,7 @@
         a.`exec_mode` AS execMode,
         a.`type_id` AS typeId,
         ate.`name` AS typeName,
+        a.`action_type` AS toolActionType,
         a.`risk_id` AS riskId,
         a.`catalog_id` AS catalogId,
         ar.`name` AS riskName,
@@ -1269,6 +1280,7 @@
         a.`exec_mode` AS execMode,
         a.`type_id` AS typeId,
         ate.`name` AS typeName,
+        a.`action_type` AS toolActionType,
         a.`risk_id` AS riskId,
         ar.`name` AS riskName,
         ar.`color` AS riskColor,
@@ -1783,6 +1795,7 @@
             `type_id`            = #{typeId},
             `catalog_id`         = COALESCE(#{catalogId}, 0),
             `risk_id`            = #{riskId},
+            `action_type`        = #{toolActionType},
             `is_lib`             = #{isLib},
             `customtemplate_id`  = #{customTemplateId},
             `description`        = #{description, typeHandler=CompressHandler},
@@ -1841,6 +1854,7 @@
                                        `type_id`,
                                        `catalog_id`,
                                        `risk_id`,
+                                       `action_type`,
                                        `customtemplate_id`,
                                        `exec_mode`,
                                        `description`,
@@ -1853,6 +1867,7 @@
                 #{typeId},
                 COALESCE(#{catalogId}, 0),
                 #{riskId},
+                #{toolActionType},
                 #{customTemplateId},
                 #{execMode},
                 #{description, typeHandler=CompressHandler},

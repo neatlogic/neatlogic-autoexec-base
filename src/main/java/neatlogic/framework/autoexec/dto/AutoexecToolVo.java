@@ -22,6 +22,8 @@ import neatlogic.framework.common.constvalue.ApiParamType;
 import neatlogic.framework.restful.annotation.EntityField;
 
 import java.util.List;
+import java.util.Arrays;
+import org.apache.commons.codec.digest.DigestUtils;
 
 public class AutoexecToolVo extends AutoexecOperationVo {
     @EntityField(name = "common.isactive", type = ApiParamType.INTEGER)
@@ -38,11 +40,18 @@ public class AutoexecToolVo extends AutoexecOperationVo {
     @EntityField(name = "common.executeauthoritylist", type = ApiParamType.JSONARRAY)
     private List<AutoexecScriptExecrtoolAuthorityVo> execrtoolAuthorityList;
 
+    /** 排除注册时间，保留影响执行及审核的注册定义。 */
+    public String definitionFingerprint() {
+        return DigestUtils.sha256Hex(JSONObject.toJSONString(Arrays.asList(getName(), getToolActionType(),
+                getExecMode(), getRiskId(), getParser(), getConfigStr(), getIsActive(), getDefaultProfileId())));
+    }
+
     public AutoexecToolVo() {
     }
 
     public AutoexecToolVo(JSONObject object) {
         setName(object.getString("opName"));
+        setToolActionType(object.getString("actionType"));
         setExecMode(object.getString("opType"));
         setParser(object.getString("interpreter"));
         setDescription(object.getString("description"));

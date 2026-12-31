@@ -18,6 +18,10 @@
     }
   },
   "autoexec": {
+    "actiontype": "Action Type",
+    "confirmationid": "Execution Confirmation ID",
+    "confirmationtarget": "Execution Target Snapshot",
+    "definition": "Tool Definition Fingerprint",
     "operationaudit": {
       "action": {
         "abort": "Abort",

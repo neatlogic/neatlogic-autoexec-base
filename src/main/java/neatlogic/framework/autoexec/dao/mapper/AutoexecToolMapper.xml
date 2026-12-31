@@ -12,6 +12,7 @@
         <id column="id" property="id"/>
         <result column="name" property="name"/>
         <result column="type" property="type"/>
+        <result column="toolActionType" property="toolActionType"/>
         <result column="execMode" property="execMode"/>
         <result column="typeId" property="typeId"/>
         <result column="typeName" property="typeName"/>
@@ -29,6 +30,7 @@
         <id column="id" property="id"/>
         <result column="name" property="name"/>
         <result column="type" property="type"/>
+        <result column="toolActionType" property="toolActionType"/>
         <result column="execMode" property="execMode"/>
         <result column="typeId" property="typeId"/>
         <result column="typeName" property="typeName"/>
@@ -51,6 +53,7 @@
         a.`id`,
         a.`name`,
         'tool' as `type`,
+        a.`action_type` AS toolActionType,
         a.`exec_mode` as execMode,
         a.`type_id` as typeId,
         ate.`name` as typeName,
@@ -79,6 +82,7 @@
             a.`id`,
             a.`name`,
             'tool' as `type`,
+            a.`action_type` AS toolActionType,
             a.`exec_mode` as execMode,
             a.`type_id` as typeId,
             ate.`name` as typeName,
@@ -167,6 +171,7 @@
     <resultMap id="AutoexecToolMap" type="neatlogic.framework.autoexec.dto.AutoexecToolVo">
         <id column="id" property="id"/>
         <result column="name" property="name"/>
+        <result column="toolActionType" property="toolActionType"/>
         <result column="execMode" property="execMode"/>
         <result column="parser" property="parser"/>
         <result column="description" property="description"/>
@@ -209,6 +214,7 @@
         select
         a.`id`,
         a.`name`,
+        a.`action_type` AS toolActionType,
         a.`exec_mode` as execMode,
         a.`parser`,
         a.`description`,
@@ -237,6 +243,7 @@
         `name`,
          description,
         `is_active` AS isActive,
+        `action_type` AS toolActionType,
         `exec_mode` AS execMode
         from `autoexec_tool`
         where `name` = #{value}
@@ -290,6 +297,7 @@
             ato.`id`,
             ato.`name`,
             ato.`is_active` AS isActive,
+            ato.`action_type` AS toolActionType,
             ato.`exec_mode` AS execMode,
             ato.`type_id` AS typeId,
             aty.`name` as typeName,
@@ -316,6 +324,7 @@
             ato.`id`,
             ato. `name`,
             ato. `is_active` AS isActive,
+            ato. `action_type` AS toolActionType,
             ato. `exec_mode` AS execMode,
             ato. `type_id` AS typeId,
             aty.`name` as typeName,
@@ -374,6 +383,7 @@
         insert into `autoexec_tool`(
         `id`,
         `name`,
+        `action_type`,
         `exec_mode`,
         `parser`,
         `type_id`,
@@ -388,6 +398,7 @@
         ) values (
         #{id},
         #{name},
+        #{toolActionType},
         #{execMode},
         #{parser},
         #{typeId},
@@ -401,6 +412,7 @@
         NOW(3)
         )
         ON DUPLICATE KEY UPDATE
+        `action_type` = #{toolActionType},
         `exec_mode` = #{execMode},
         `parser` = #{parser},
         `type_id` = #{typeId},

@@ -24,8 +24,19 @@ import neatlogic.framework.exception.type.PermissionDeniedException;
 
 public interface IAutoexecScriptExecrtoolCrossoverService extends ICrossoverService {
 
+    /** 按当前账号的全局执行权限或工具授权校验。 */
+    default boolean mayExecute(String type, Long id) {
+        return getCopyExecutionDefinition(type, id) != null;
+    }
+
+    /** 预览资产定位及连接协议，不分配 Runner 或创建任何执行资源。 */
+    default JSONObject confirmationTarget(String mode, ExecrtoolRequest.Item item) { return null; }
+
     /** 为同一 Skill 的多步执行创建隔离资源句柄。 */
     IAutoexecScriptExecutionSession openExecutionSession();
+
+    /** 仅恢复已由服务端认领的确认快照，执行时仍须校验权限和绑定的 Runner。 */
+    IAutoexecScriptExecutionSession resumeExecutionSession(JSONObject checkpoint);
 
     /** 受理一个目标，提交后同步等待下发结果。 */
     ExecrtoolResult execute(ExecrtoolRequest request) throws Exception;

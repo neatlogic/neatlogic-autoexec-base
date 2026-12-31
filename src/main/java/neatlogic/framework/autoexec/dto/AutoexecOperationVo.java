@@ -12,6 +12,7 @@
 
 package neatlogic.framework.autoexec.dto;
 
+import neatlogic.framework.autoexec.constvalue.AutoexecActionType;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.annotation.JSONField;
@@ -39,6 +40,17 @@ import java.util.stream.Collectors;
  * @since 2021/7/7 11:59
  **/
 public class AutoexecOperationVo extends AutoexecOperationBaseVo {
+    @EntityField(name = "autoexec.actiontype", type = ApiParamType.STRING)
+    private String toolActionType = "autoexec";
+
+    public String getToolActionType() {
+        return toolActionType;
+    }
+
+    public void setToolActionType(String toolActionType) {
+        this.toolActionType = AutoexecActionType.normalize(toolActionType);
+    }
+
     @EntityField(name = "操作类型", type = ApiParamType.STRING)
     private String operationType;
     @EntityField(name = "脚本配置信息", type = ApiParamType.STRING)

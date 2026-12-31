@@ -18,6 +18,10 @@
     }
   },
   "autoexec": {
+    "actiontype": "操作类型",
+    "confirmationid": "执行确认编号",
+    "confirmationtarget": "执行目标快照",
+    "definition": "工具定义摘要",
     "operationaudit": {
       "action": {
         "abort": "终止",
